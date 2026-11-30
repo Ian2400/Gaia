@@ -114,10 +114,11 @@ the default skin.
 | **Chronicler** | Mnemosyne | Decision log — records why choices were made | Long-lived projects |
 | **Steward** | Hestia | Housekeeping — dependencies, dead code, hygiene | Mature codebases |
 | **Deep-keeper** | Poseidon | Data & infrastructure — databases, migrations, environments | DB/warehouse gifts in terrain |
-| **Healer** | Asclepius | Debugger — root-cause diagnosis of failures the test hunter can't explain | Complex systems |
-| **Victor** | Nike | Certifies finished wholes: declares victory on an assembled feature against the original request before the Herald may draft its PR; also prepares releases (tags, notes, deploy/revert checklists) | Multi-task features; repos with release processes |
+| **Healer** | Asclepius | Debugger — root-cause diagnosis of failures the test hunter can't explain | **Staffed by default** (dormant until a fix loop trips the kill criterion); declined when the human prefers to debug stuck loops themselves |
+| **Victor** | Nike | Certifies finished wholes: declares victory on an assembled feature against the original request before the Herald may draft its PR; also prepares releases (tags, notes, deploy/revert checklists) | **Staffed by default** (field evidence: factories that omitted independent certification regretted it); declined only with the implication stated — the Orchestrator then certifies its own work |
 | **Muse** | The Muses | Creative generation — narrative, design, game content | Creative work in scope |
 | **Reveler** | Dionysus | Playtester — experiences the product as a user would | Interactive experiences in scope |
+| **Oracle** | Pythia | Researcher — answers one named question with a cited brief (findings, sources, confidence, unknowns). Exists because agents cannot nest: without it, the Architect's research fills the Architect's own context. Read-only; informs decisions, never absorbs them | **Staffed by default** (it costs nothing until a plan names a researchable question); declined with a reason — agents barred from web access, or a purely internal domain |
 
 ### The assembly line (inside every temple)
 
@@ -176,6 +177,7 @@ Proposed v1 mappings (⚠ marks looser fits worth a second opinion):
 | Victor | Nike | Victoria | Týr ⚠⁴ | Kartikeya |
 | Muse | The Muses | The Camenae | Bragi | Saraswati |
 | Reveler | Dionysus | Bacchus | Loki ⚠⁵ | Krishna |
+| Oracle | Pythia | Sibylla | Kvasir ⚠⁶ | Ganesha |
 
 ¹ Durga is a demon-slayer rather than a huntress — arguably the *better* myth
   for hunting bugs.
@@ -185,7 +187,10 @@ Proposed v1 mappings (⚠ marks looser fits worth a second opinion):
   associated with history) is the alternative.
 ⁴ Norse has no clean victory deity; Týr (war, upheld oaths) is nearest. ⁵ Loki
   as playtester is a feature: the trickster who breaks your game is exactly who
-  should test it.
+  should test it. ⁶ Kvasir is a created being rather than a god — born of the
+  truce of the Æsir and Vanir, so wise he could answer any question put to him.
+  No better job description exists. (Mímir and Saraswati, the natural picks,
+  are already the Norse Architect and Hindu Muse.)
 
 Rules: one pantheon per temple (keeps naming coherent); any individual god's
 name can be overridden in the interview (your temple, your rites); custom
@@ -431,3 +436,33 @@ Resolved during spec review, recorded so they aren't re-litigated:
    without human approval. (§5.1)
 4. **Temple-name collisions** — checked by a small bundled script at interview
    time, not an agent. (§5.2, §7)
+5. **Scribe and Oracle (pre-shakedown review)** — a Scribe god (writes to the
+   codices) was rejected: codex writes are an authority problem, not a craft
+   problem; the only run-time writes (poetics appends, calibration patches)
+   happen at human gates where the Orchestrator already holds the ruling, and
+   a god with standing write access to `laws.md` is the self-modification
+   channel the design forbids. Its one good idea — drafting proposed
+   amendments from run evidence — is the v2 learning loop. The **Oracle**
+   (researcher) was added as the fifteenth role: because subagents cannot
+   nest, the Architect's research otherwise fills the Architect's own context.
+   Read-only, dispatched per named researchable question, returns cited
+   briefs, never decides. It stays on the reserve bench (core means an
+   assembly-line stage; the Oracle is summoned support, like the Healer) but
+   is a bench opt-out: the interview proposes it staffed, and a
+   decline deserves a named reason — agents barred from web access, or a
+   purely internal domain the web can't answer for. (§3, §4, §5.2)
+6. **Bench defaults (pre-shakedown review)** — a four-part test decides
+   whether a bench role defaults to staffed: it fires on a precise, rare
+   trigger; it costs nothing idle; its absence at the trigger dumps work on
+   the human mid-run; its domain is universal. The **Oracle** and **Healer**
+   pass. The **Victor** defaults on by field evidence rather than the test
+   (it fires on every multi-task feature, a real recurring cost): direct
+   feedback from several people running their own factories is that omitting
+   an independent victory-certification role early hurt them in the long
+   run, so it is staffed unless declined by someone who has heard the
+   implication — the Orchestrator then certifies its own work. The rest
+   stay opt-in, each for a named reason: Chronicler (fires fuzzily, every
+   run, and writes a growing file), Steward (its absence never strands a run
+   mid-flight), Deep-keeper (the terrain survey already defaults it on
+   exactly when database gifts exist), Muse and Reveler (purpose-specific by
+   definition). (§3, §5.2)

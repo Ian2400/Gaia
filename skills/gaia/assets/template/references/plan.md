@@ -29,6 +29,18 @@ Reject the plan back to the Architect (with reasons) if:
 
 Maximum two rejection loops; then take the problem to the human instead.
 
+## Open questions and the Oracle
+
+The Architect labels each open question *researchable* (a fact someone could
+look up) or *a judgment call* (the human's). Before the gate, dispatch the
+Oracle ({{TEMPLE}}-{{GOD_ORACLE_SLUG}}) once per researchable question — a
+standalone brief holding the question and only the problem context needed to
+answer it, never the Architect's leaning. Send the cited briefs back to the
+Architect for one revision pass, and attach them to the gate so the human
+sees what the answers changed. Judgment calls go to the gate untouched: the
+Oracle informs decisions, it never absorbs them. If a question cannot be
+stated standalone, it is not researchable — it stays with the Architect.
+
 ## The human gate
 
 Present to the human: the five-line summary, the task list with risk levels,

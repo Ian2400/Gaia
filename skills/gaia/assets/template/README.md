@@ -39,7 +39,9 @@ This directory is the parameterized temple Gaia forges from. The generator
 - `references/*` copy through with only god-name/temple placeholders filled.
 - Workflow references use `{{TEMPLE}}-{{GOD_<ROLE>_SLUG}}` agent names; resolve
   them against the forged roster, and strip stages for roles not rostered
-  (e.g. Healer dispatch in `build.md` when no Healer exists).
+  (e.g. Healer dispatch in `build.md` when no Healer exists; no Oracle →
+  `plan.md` drops its Oracle section and every open question goes to the
+  human gate unanswered, as before).
 - `poetics.md` is forged only when the Muse is rostered; without a Muse, skip
   the file and strip the Muse/poetics rules from `SKILL.md`.
 - **Roster changes re-forge the engine.** The temple editor (spec §5.5) adds

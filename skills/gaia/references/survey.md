@@ -32,7 +32,7 @@ empty read is silently skipped, never retried, never mentioned as an error.
 ## A.3 Classify into gift candidates
 
 For each finding, draft: what it grants, which roles would wield it
-(vocabulary: the fourteen roles), and your confidence it's relevant to this
+(vocabulary: the fifteen roles), and your confidence it's relevant to this
 temple's stated purpose. Order by confidence. This list feeds interview
 step 3 — do not finalize `gifts.md` here.
 

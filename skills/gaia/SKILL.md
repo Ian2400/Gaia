@@ -77,7 +77,7 @@ Until the temple name is chosen (interview step 1), use `_unnamed.json`.
   `canonical.md`, `gifts.md`, `heraldry.md`, `poetics.md`, `config.json`)
   except through the editor's interview flow, with the user ruling on each
   change. Engine files you may re-forge freely; that is the design.
-- **The fourteen roles are fixed in v1.** Any god may be renamed and custom
+- **The fifteen roles are fixed in v1.** Any god may be renamed and custom
   pantheons are welcome (a user-supplied role → deity table), but new *roles*
   are not forgeable — say so plainly if asked, and note the mandate can often
   live in an existing role's brief.

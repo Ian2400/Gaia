@@ -50,7 +50,7 @@ touching your laws.
 
 ## The pantheon
 
-Roles are fixed; gods are skins. A temple staffs some or all of fourteen
+Roles are fixed; gods are skins. A temple staffs some or all of fifteen
 fixed roles, and the pantheon you choose (Greek, Roman, Norse, Hindu, or your
 own table) only decides their names. The **core seven** run the assembly
 line:
@@ -72,10 +72,11 @@ The **reserve bench** is rostered when the temple's purpose calls for it:
 | **Chronicler** | Mnemosyne | Decision log — records why choices were made. |
 | **Steward** | Hestia | Housekeeping — dependencies, dead code, hygiene. |
 | **Deep-keeper** | Poseidon | Data & infrastructure — databases, migrations, environments. |
-| **Healer** | Asclepius | Debugger — root-causes failures the Test hunter can't explain. |
-| **Victor** | Nike | Certifies the assembled whole against the original request before the Herald may draft its PR. |
+| **Healer** | Asclepius | Debugger — root-causes failures the Test hunter can't explain. Staffed by default — dormant until a fix loop sticks. |
+| **Victor** | Nike | Certifies the assembled whole against the original request before the Herald may draft its PR. Staffed by default — factories that skipped independent certification regretted it. |
 | **Muse** | The Muses | Creative generation — narrative, design, game content. |
 | **Reveler** | Dionysus | Playtester — experiences the product as a user would. |
+| **Oracle** | Pythia | Researcher — answers one named question with a cited brief, so research never fills another god's context. Staffed by default — it costs nothing until a plan names a researchable question. |
 
 Three **iron rules** bind every temple regardless of its answers: humans hold
 the merge gate, writers write alone (one writing god per set of files, and
@@ -131,6 +132,7 @@ flowchart TB
         DEEP["Deep-keeper<br/><i>Poseidon</i>"]:::reserve
         STEW["Steward<br/><i>Hestia</i>"]:::reserve
         CHRON["Chronicler<br/><i>Mnemosyne</i>"]:::reserve
+        ORAC["Oracle<br/><i>Pythia</i>"]:::reserve
     end
 
     TEST -.->|"unexplained failure"| HEAL
@@ -140,6 +142,8 @@ flowchart TB
     ORCH -.->|"data & infra tasks"| DEEP
     ORCH -.->|"hygiene passes"| STEW
     GATE2 -.->|"decisions worth keeping"| CHRON
+    ORCH -.->|"researchable questions"| ORAC
+    ORAC -.->|"cited briefs"| ARCH
 
     subgraph CODICES["The codices — your answers, never touched by upgrades"]
         LAWS[("laws.md<br/>constitution + noise list")]:::codex

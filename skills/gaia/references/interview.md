@@ -33,7 +33,7 @@ slash-command-safe: lowercase, hyphens, no spaces.
 
 Offer Greek (default), Roman, Norse, Hindu from `assets/pantheons.json` —
 show each pantheon's full role → deity table, not just its name. A custom
-pantheon is a user-supplied table over the same fourteen roles (validate
+pantheon is a user-supplied table over the same fifteen roles (validate
 completeness for the roles being rostered; slugs must be unique within the
 temple). Individual deity overrides are welcome at any point ("Greek, but call
 the Reveler Pan"). Roles are fixed in v1; names are the user's.
@@ -59,10 +59,19 @@ fine answer; empty sections are allowed.
 
 **Canon:** "one blessed way to do each thing" — draft CANON entries from the
 gifts and laws discussion (which library, which pattern, which server).
-**Roster:** core seven are proposed staffed; walk the reserve bench with
-triggers from the terrain and purpose (databases in play → Deep-keeper;
-creative work in scope → Muse; interactive experiences → Reveler; long-lived
-project → Chronicler). The user may trim core roles too (a solo hobbyist may
+**Roster:** core seven are proposed staffed, and so are three bench roles
+that default on: the **Oracle** (costs nothing until a plan names a
+researchable question), the **Healer** (dormant until a fix loop trips the
+kill criterion — without it, every stuck loop escalates to the human
+mid-build), and the **Victor** (field evidence from running factories:
+omitting independent victory certification hurts in the long run). Declining
+any of the three is legitimate but takes a named reason, with the
+implication stated plainly first — for the Victor: the Orchestrator then
+certifies its own work at the victory gate. Walk the rest of the reserve
+bench with triggers from the terrain and purpose (databases in play →
+Deep-keeper; creative work in scope → Muse; interactive experiences →
+Reveler; long-lived project → Chronicler).
+The user may trim core roles too (a solo hobbyist may
 drop the Herald); warn once about what a dropped role's stage loses, then
 respect the choice.
 
@@ -85,7 +94,7 @@ there.
 
 Model per role, with a sensible proposal: strong where quality compounds
 (Architect, Builder, Reviewer, Victor's declarations), mid where mechanical-
-but-judged (Test hunter, Deep-keeper, Healer), economical where routine
+but-judged (Test hunter, Deep-keeper, Healer, Oracle), economical where routine
 (Law-keeper checks, Herald, Chronicler, Steward). Use the model names valid in
 agent frontmatter at forge time; let the user adjust per role.
 

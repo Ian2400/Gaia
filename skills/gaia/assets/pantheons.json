@@ -2,7 +2,7 @@
   "$comment": "Role -> deity lookup tables. The factory is written against roles; a pantheon is a skin. 'name' is the display name used in prose; 'slug' is the ASCII identifier used in agent names (<temple>-<slug>). Any god may be overridden per-temple in config.json. A custom pantheon is a user-supplied table with the same role keys.",
   "roles": {
     "core": ["orchestrator", "architect", "builder", "test_hunter", "reviewer", "law_keeper", "herald"],
-    "reserve": ["chronicler", "steward", "deep_keeper", "healer", "victor", "muse", "reveler"]
+    "reserve": ["chronicler", "steward", "deep_keeper", "healer", "victor", "muse", "reveler", "oracle"]
   },
   "pantheons": {
     "greek": {
@@ -21,7 +21,8 @@
       "healer": { "name": "Asclepius", "slug": "asclepius" },
       "victor": { "name": "Nike", "slug": "nike" },
       "muse": { "name": "The Muses", "slug": "muses" },
-      "reveler": { "name": "Dionysus", "slug": "dionysus" }
+      "reveler": { "name": "Dionysus", "slug": "dionysus" },
+      "oracle": { "name": "Pythia", "slug": "pythia" }
     },
     "roman": {
       "display": "Roman",
@@ -39,7 +40,8 @@
       "healer": { "name": "Aesculapius", "slug": "aesculapius" },
       "victor": { "name": "Victoria", "slug": "victoria" },
       "muse": { "name": "The Camenae", "slug": "camenae" },
-      "reveler": { "name": "Bacchus", "slug": "bacchus" }
+      "reveler": { "name": "Bacchus", "slug": "bacchus" },
+      "oracle": { "name": "Sibylla", "slug": "sibylla" }
     },
     "norse": {
       "display": "Norse",
@@ -57,7 +59,8 @@
       "healer": { "name": "Eir", "slug": "eir" },
       "victor": { "name": "Týr", "slug": "tyr" },
       "muse": { "name": "Bragi", "slug": "bragi" },
-      "reveler": { "name": "Loki", "slug": "loki" }
+      "reveler": { "name": "Loki", "slug": "loki" },
+      "oracle": { "name": "Kvasir", "slug": "kvasir" }
     },
     "hindu": {
       "display": "Hindu",
@@ -75,7 +78,8 @@
       "healer": { "name": "Dhanvantari", "slug": "dhanvantari" },
       "victor": { "name": "Kartikeya", "slug": "kartikeya" },
       "muse": { "name": "Saraswati", "slug": "saraswati" },
-      "reveler": { "name": "Krishna", "slug": "krishna" }
+      "reveler": { "name": "Krishna", "slug": "krishna" },
+      "oracle": { "name": "Ganesha", "slug": "ganesha" }
     }
   }
 }

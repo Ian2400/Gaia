@@ -13,8 +13,8 @@ these flows with the user ruling on each change.
 
 ## Roster a god
 
-1. Pick the role from the fourteen (reserve bench, or a core role previously
-   trimmed). New roles beyond the fourteen are v2 — say so plainly; the
+1. Pick the role from the fifteen (reserve bench, or a core role previously
+   trimmed). New roles beyond the fifteen are v2 — say so plainly; the
    mandate can often ride in an existing role's brief instead.
 2. Mini-interview for that role only: deity name (default from the temple's
    pantheon table), model tier, any review-surface gates it adds (a Muse adds
