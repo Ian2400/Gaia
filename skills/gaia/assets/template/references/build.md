@@ -36,8 +36,10 @@ On the Builder's return, brief ({{TEMPLE}}-{{GOD_TEST_HUNTER_SLUG}}):
 
 - Test hunter FAIL → back to the Builder with the failure verbatim. Count
   iterations per distinct error; at `max_fix_iterations` on the same error,
-  stop — dispatch the Healer (if rostered) for diagnosis, else escalate to
-  the human with the full trail. When the Healer's diagnosis hinges on an
+  stop — dispatch the Healer (if rostered) for diagnosis: brief it with the
+  failure verbatim, the reproduction command, the branch, the iteration
+  trail (what was tried, in order), and the calibration profile's
+  test-runner section. Else escalate to the human with the full trail. When the Healer's diagnosis hinges on an
   external unknown (upstream bug, undocumented library behavior), dispatch
   the Oracle ({{TEMPLE}}-{{GOD_ORACLE_SLUG}}) on that named question and
   re-brief the Healer with the answer.

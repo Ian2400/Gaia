@@ -60,4 +60,7 @@ merges, or tells you explicitly per repository policy — and even then,
 re-confirm once per session.
 
 When the Reveler is rostered: offer a playtest pass on the assembled build
-before the merge gate, and attach the experience report to the PR when run.
+before the merge gate. Brief it with the branch, how to launch the build
+(from the calibration profile), and what the feature promises the user
+(from `spec.md`) — never the implementation details. Attach the experience
+report to the PR when run.
