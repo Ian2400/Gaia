@@ -60,6 +60,10 @@ the codex.
 ## The merge gate
 
 Present to the human: the Herald's texts, the verdict summary, the branch.
+**The Summary signs first:** read them the description's opening Summary and
+ask them to sign it or reword it — their words replace the Herald's on any
+difference, and the sign-off line (`Summary signed off by <name>, <date>`)
+goes into the description. No PR posts with an unsigned summary.
 Offer to open the PR; open it only on their yes. **Never merge.** The human
 merges, or tells you explicitly per repository policy — and even then,
 re-confirm once per session.

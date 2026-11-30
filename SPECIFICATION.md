@@ -478,3 +478,9 @@ Resolved during spec review, recorded so they aren't re-litigated:
    validates every claim against the diff. Machinery (parseable
    deploy/revert blocks) stays, placed last. (Herald mandate, review.md,
    heraldry template, interview step 6)
+   *Amended same day, after reading the first rewritten descriptions:* the
+   **Summary opens the description**, above the attention signals — it is
+   the one block written for a human who may read nothing else — and it is
+   **personally signed off by the human requestor on every PR** at the merge
+   gate (`Summary signed off by <name>, <date>`); an unsigned summary does
+   not post. The human's words replace the Herald's on any difference.

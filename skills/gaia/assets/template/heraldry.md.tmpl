@@ -25,11 +25,21 @@ deviation wins for that repository; everything not deviated follows this file.
 - Trailers: {{HERALDRY_COMMIT_TRAILERS}}
   <!-- e.g. required attribution lines, issue links, sign-offs -->
 
+## The summary and its sign-off
+
+Every PR description opens with the **Summary** — a few plain sentences: what
+this changes and why, written for a human who may read nothing else. The
+Summary is **personally signed off by the human requestor on every PR**: the
+Herald drafts it, the merge gate presents it for approval or rewording, and
+the posted description carries the sign-off line
+(`Summary signed off by <name>, <date>`). An unsigned summary does not post.
+
 ## Reviewer attention
 
-The PR description's **first duty is to direct a human reviewer's finite
-attention**; recording detail comes after, in the engineering and parseable
-sections. These signals open every PR description, before anything else:
+The PR description's **second block, directly after the signed Summary**, is
+the reviewer-attention signals — directing a human reviewer's finite
+attention. Recording detail comes after, in the engineering and parseable
+sections:
 
 {{HERALDRY_ATTENTION_SIGNALS}}
 <!-- default (all six): Start here (the most signal-dense file, and why);
