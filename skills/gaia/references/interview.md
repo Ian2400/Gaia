@@ -82,6 +82,12 @@ Commit format, PR sections, changelog policy, attribution/sign-offs — the
 plain default per section (conventional commits; Summary/Changes/Verification/
 Risk & revert) and mark it as a default they can amend later.
 
+Also ask how PRs direct the human reviewer's attention. Default: all six
+attention signals (Start here, Skim, Non-goals, Spot check, Questions for
+reviewers, Uncertainty), placed first in every description. The user may
+trim, but say plainly that this section is what makes the description worth
+a reviewer's time — the rest is record-keeping.
+
 ## Step 7 — Review surface & autonomy
 
 Which decision classes pause for the human: plan approval (default on),

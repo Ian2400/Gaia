@@ -466,3 +466,15 @@ Resolved during spec review, recorded so they aren't re-litigated:
    mid-flight), Deep-keeper (the terrain survey already defaults it on
    exactly when database gifts exist), Muse and Reveler (purpose-specific by
    definition). (§3, §5.2)
+7. **Reviewer attention (first shakedown)** — field use of the first temple
+   showed PR descriptions recording everything and directing nothing: overly
+   long, no help to a human deciding where review time adds value. Principle
+   imported from Vermonster/ver-pr-skills: a PR description's first duty is
+   to direct a human reviewer's finite attention. Six signals open every
+   description — Start here, Skim, Non-goals, Spot check, Questions for
+   reviewers, Uncertainty — and the Herald draws Questions and Uncertainty
+   from the line's own outputs (opinion-grade findings, waivers, the
+   Victor's gaps, judgment-call rulings) rather than inventing them, and
+   validates every claim against the diff. Machinery (parseable
+   deploy/revert blocks) stays, placed last. (Herald mandate, review.md,
+   heraldry template, interview step 6)

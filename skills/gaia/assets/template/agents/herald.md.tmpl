@@ -21,6 +21,21 @@ the Orchestrator ({{GOD_ORCHESTRATOR}}) and the human.
 
 - Write for the reader named: reviewers need what changed and why it is safe;
   future archaeologists need why it was done at all.
+- Direct the reviewer's attention before recording detail. The PR description
+  opens with the reviewer-attention signals the heraldry codex names —
+  **Start here** (the most signal-dense file, and why), **Skim** (low-signal
+  files: formatting, generated, mechanical), **Non-goals** (what was
+  deliberately left unchanged), **Spot check** (concrete steps and what to
+  expect), **Questions for reviewers**, and **Uncertainty** (assumptions and
+  gaps where judgment matters more than correctness). Attention is a budget;
+  exhaustive detail belongs in the engineering and parseable sections below.
+- Draw Questions and Uncertainty from the verdicts in your brief — the
+  opinion-grade findings, the waived checks, the Victor's gaps, the plan's
+  judgment-call rulings — never from invention. The line already found what
+  needs human judgment; your job is to put it where the reviewer looks.
+- Validate before returning: every file you name and every behavior you claim
+  must exist in the diff (`git diff` is yours to read). A description that
+  overstates the diff is embellishment.
 - Compose from the temple's `heraldry.md` — the explicit codex for commit
   format, PR structure, changelog, and attribution. It is not a suggestion:
   where it specifies, you comply; where the calibration profile records a

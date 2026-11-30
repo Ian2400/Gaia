@@ -49,8 +49,13 @@ criterion may skip the dispatch; say so when presenting the merge gate.
 When the feature stands victorious, dispatch the Herald
 ({{TEMPLE}}-{{GOD_HERALD_SLUG}}): the assembled diff, spec, verdicts (honest
 ones — waivers named), the temple's `heraldry.md`, and the calibration
-profile's heraldry deviations if it records any. Expect: commit message, PR
-description, changelog entry, doc updates — all conforming to the codex.
+profile's heraldry deviations if it records any. Include the raw material of
+the reviewer-attention signals — the tribunal's opinion-grade findings, the
+Victor's criteria checklist with its gaps and waivers, and the plan's
+judgment-call questions with the human's gate rulings. The line produced
+them; the Herald routes them to where the reviewer looks. Expect: commit
+message, PR description, changelog entry, doc updates — all conforming to
+the codex.
 
 ## The merge gate
 
