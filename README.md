@@ -100,6 +100,7 @@ flowchart TB
     classDef cache fill:#12707e,stroke:#0b4a54,color:#fff
     classDef engine fill:#555,stroke:#333,color:#eee
     classDef note fill:#8a8a8a,stroke:#666,color:#fff,stroke-dasharray:2 2
+    classDef purpose fill:#e9dcb5,stroke:#b8860b,color:#333
 
     REQ([Request]) --> ORCH
 
@@ -156,40 +157,56 @@ flowchart TB
     subgraph BENCH["Reserve bench (rostered when needed)"]
         direction LR
         subgraph HEAL["Healer — Asclepius"]
+            direction TB
+            hp["unexplained failures"]:::purpose
             e1["build.md"]:::engine
             e2["repo profile"]:::cache
+            hp ~~~ e1
+            hp ~~~ e2
         end
         subgraph ORAC["Oracle — Pythia"]
-            q1["the named question"]:::note
+            direction TB
+            op["researchable questions"]:::purpose
+            q1["cited briefs"]:::note
+            op ~~~ q1
         end
         subgraph DEEP["Deep-keeper — Poseidon"]
+            direction TB
+            dp["data & infra tasks"]:::purpose
             d1["build.md"]:::engine
             d2["canonical.md"]:::codex
+            dp ~~~ d1
+            dp ~~~ d2
         end
         subgraph STEW["Steward — Hestia"]
+            direction TB
+            sp["hygiene passes"]:::purpose
             s1["laws.md"]:::codex
             s2["gifts.md"]:::codex
+            sp ~~~ s1
+            sp ~~~ s2
         end
         subgraph CHRON["Chronicler — Mnemosyne"]
+            direction TB
+            cp["decisions worth keeping"]:::purpose
             c1["docs/decisions/"]:::note
+            cp ~~~ c1
         end
         subgraph MUSE["Muse — The Muses"]
+            direction TB
+            mp["creative tasks"]:::purpose
             m1["poetics.md"]:::codex
+            mp ~~~ m1
         end
         subgraph REVL["Reveler — Dionysus"]
+            direction TB
+            xp["play-through"]:::purpose
             x1["review.md"]:::engine
+            xp ~~~ x1
         end
     end
 
-    TEST -.->|"unexplained failure"| HEAL
-    HEAL -.->|"diagnosis"| BUILD
-    ORCH -.->|"researchable questions"| ORAC
-    ORAC -.->|"cited briefs"| ARCH
-    ORCH -.->|"data & infra tasks"| DEEP
-    ORCH -.->|"hygiene passes"| STEW
-    ORCH -.->|"creative tasks"| MUSE
-    ORCH -.->|"play-through"| REVL
-    GATE2 -.->|"decisions worth keeping"| CHRON
+    LINE ~~~ BENCH
 
     subgraph KEY["The files themselves"]
         direction LR
@@ -225,12 +242,13 @@ flowchart TB
     class VICT,HEAL,ORAC,DEEP,STEW,CHRON,MUSE,REVL reserve
 ```
 
-Reading the diagram: solid arrows are the assembly line; dashed arrows are
-reserve-bench dispatches, which exist only when that god is rostered. The
-small boxes inside each god are the files it works from — gray for the
-engine playbook it loads, green for the codices that ride into its brief,
-teal for the cached repo profile built on first use in a repository.
-A dashed purple border marks a bench-dwelling god. The Victor is drawn on
+Reading the diagram: solid arrows are the assembly line. The small boxes
+inside each god are the files it works from — gray for the engine playbook
+it loads, green for the codices that ride into its brief, teal for the
+cached repo profile built on first use in a repository. A dashed purple
+border marks a bench-dwelling god, and the gold box atop each one names
+what summons it — the Orchestrator dispatches these gods only when that
+trigger appears, and only if they are rostered. The Victor is drawn on
 the line because of a deliberate coupling: **the Herald may not draft a PR
 until the Victor has declared VICTORY** on the assembled whole against the
 original request (or the human has waived it). Without a Victor rostered,
