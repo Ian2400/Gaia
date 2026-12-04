@@ -99,8 +99,6 @@ flowchart TB
     classDef codex fill:#1f6f54,stroke:#144937,color:#fff
     classDef cache fill:#12707e,stroke:#0b4a54,color:#fff
     classDef engine fill:#555,stroke:#333,color:#eee
-    classDef note fill:#8a8a8a,stroke:#666,color:#fff,stroke-dasharray:2 2
-    classDef purpose fill:#e9dcb5,stroke:#b8860b,color:#333
 
     REQ([Request]) --> ORCH
 
@@ -154,6 +152,20 @@ flowchart TB
         HER --> GATE2
     end
 
+    style LINE fill:#f0f0f7,stroke:#9a93c4,color:#333
+    class ORCH,ARCH,BUILD,TEST,REV,LAW,HER god
+    class VICT reserve
+```
+
+```mermaid
+flowchart TB
+    classDef reserve fill:#4a3b8c,stroke:#2c2259,color:#fff,stroke-dasharray:5 3
+    classDef codex fill:#1f6f54,stroke:#144937,color:#fff
+    classDef cache fill:#12707e,stroke:#0b4a54,color:#fff
+    classDef engine fill:#555,stroke:#333,color:#eee
+    classDef note fill:#8a8a8a,stroke:#666,color:#fff,stroke-dasharray:2 2
+    classDef purpose fill:#e9dcb5,stroke:#b8860b,color:#333
+
     subgraph BENCH["Reserve bench (rostered when needed)"]
         direction LR
         subgraph HEAL["Healer — Asclepius"]
@@ -206,7 +218,15 @@ flowchart TB
         end
     end
 
-    LINE ~~~ BENCH
+    style BENCH fill:#f0f0f7,stroke:#9a93c4,stroke-dasharray:5 3,color:#333
+    class HEAL,ORAC,DEEP,STEW,CHRON,MUSE,REVL reserve
+```
+
+```mermaid
+flowchart TB
+    classDef codex fill:#1f6f54,stroke:#144937,color:#fff
+    classDef cache fill:#12707e,stroke:#0b4a54,color:#fff
+    classDef engine fill:#555,stroke:#333,color:#eee
 
     subgraph KEY["The files themselves"]
         direction LR
@@ -229,17 +249,10 @@ flowchart TB
         end
     end
 
-    BENCH ~~~ KEY
-
-    style LINE fill:#f0f0f7,stroke:#9a93c4,color:#333
-    style BENCH fill:#f0f0f7,stroke:#9a93c4,stroke-dasharray:5 3,color:#333
     style KEY fill:#fafafa,stroke:#bbb,color:#333
     style CODICES fill:#eaf4ef,stroke:#1f6f54,color:#333
     style ENGINE fill:#ededed,stroke:#888,color:#333
     style CACHE fill:#e8f3f5,stroke:#12707e,color:#333
-
-    class ORCH,ARCH,BUILD,TEST,REV,LAW,HER god
-    class VICT,HEAL,ORAC,DEEP,STEW,CHRON,MUSE,REVL reserve
 ```
 
 Reading the diagram: solid arrows are the assembly line. The small boxes
