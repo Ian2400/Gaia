@@ -97,20 +97,48 @@ flowchart TB
     classDef reserve fill:#4a3b8c,stroke:#2c2259,color:#fff,stroke-dasharray:5 3
     classDef gate fill:#b8860b,stroke:#7a5a08,color:#fff
     classDef codex fill:#1f6f54,stroke:#144937,color:#fff
+    classDef cache fill:#12707e,stroke:#0b4a54,color:#fff
     classDef engine fill:#555,stroke:#333,color:#eee
+    classDef note fill:#8a8a8a,stroke:#666,color:#fff,stroke-dasharray:2 2
 
     REQ([Request]) --> ORCH
 
     subgraph LINE["The assembly line"]
-        ORCH["Orchestrator<br/><i>Zeus</i>"]:::god
-        ARCH["Architect<br/><i>Athena</i>"]:::god
+        direction TB
+        subgraph ORCH["Orchestrator — Zeus"]
+            o1["calibrate.md"]:::engine
+            o2["config.json"]:::codex
+            o3["gifts.md"]:::codex
+        end
+        subgraph ARCH["Architect — Athena"]
+            a1["plan.md"]:::engine
+            a2["laws.md"]:::codex
+        end
         GATE1{{"★ HUMAN GATE<br/>plan approval"}}:::gate
-        BUILD["Builder<br/><i>Hephaestus</i>"]:::god
-        TEST["Test hunter<br/><i>Artemis</i>"]:::god
-        REV["Reviewer<br/><i>Apollo</i>"]:::god
-        LAW["Law-keeper<br/><i>Themis</i>"]:::god
-        VICT["Victor<br/><i>Nike</i>"]:::reserve
-        HER["Herald<br/><i>Hermes</i>"]:::god
+        subgraph BUILD["Builder — Hephaestus"]
+            b1["build.md"]:::engine
+            b2["canonical.md"]:::codex
+            b3["repo profile"]:::cache
+        end
+        subgraph TEST["Test hunter — Artemis"]
+            t1["build.md"]:::engine
+            t2["repo profile"]:::cache
+        end
+        subgraph REV["Reviewer — Apollo"]
+            r1["review.md"]:::engine
+        end
+        subgraph LAW["Law-keeper — Themis"]
+            l1["review.md"]:::engine
+            l2["laws.md"]:::codex
+            l3["canonical.md"]:::codex
+        end
+        subgraph VICT["Victor — Nike"]
+            v1["review.md"]:::engine
+        end
+        subgraph HER["Herald — Hermes"]
+            h1["review.md"]:::engine
+            h2["heraldry.md"]:::codex
+        end
         GATE2{{"★ HUMAN GATE<br/>merge — always human"}}:::gate
 
         ORCH -->|"spec + plan + tasks"| ARCH
@@ -126,71 +154,88 @@ flowchart TB
     end
 
     subgraph BENCH["Reserve bench (rostered when needed)"]
-        HEAL["Healer<br/><i>Asclepius</i>"]:::reserve
-        MUSE["Muse<br/><i>The Muses</i>"]:::reserve
-        REVL["Reveler<br/><i>Dionysus</i>"]:::reserve
-        DEEP["Deep-keeper<br/><i>Poseidon</i>"]:::reserve
-        STEW["Steward<br/><i>Hestia</i>"]:::reserve
-        CHRON["Chronicler<br/><i>Mnemosyne</i>"]:::reserve
-        ORAC["Oracle<br/><i>Pythia</i>"]:::reserve
+        direction LR
+        subgraph HEAL["Healer — Asclepius"]
+            e1["build.md"]:::engine
+            e2["repo profile"]:::cache
+        end
+        subgraph ORAC["Oracle — Pythia"]
+            q1["the named question"]:::note
+        end
+        subgraph DEEP["Deep-keeper — Poseidon"]
+            d1["build.md"]:::engine
+            d2["canonical.md"]:::codex
+        end
+        subgraph STEW["Steward — Hestia"]
+            s1["laws.md"]:::codex
+            s2["gifts.md"]:::codex
+        end
+        subgraph CHRON["Chronicler — Mnemosyne"]
+            c1["docs/decisions/"]:::note
+        end
+        subgraph MUSE["Muse — The Muses"]
+            m1["poetics.md"]:::codex
+        end
+        subgraph REVL["Reveler — Dionysus"]
+            x1["review.md"]:::engine
+        end
     end
 
     TEST -.->|"unexplained failure"| HEAL
     HEAL -.->|"diagnosis"| BUILD
-    ORCH -.->|"creative tasks"| MUSE
-    ORCH -.->|"play-through"| REVL
-    ORCH -.->|"data & infra tasks"| DEEP
-    ORCH -.->|"hygiene passes"| STEW
-    GATE2 -.->|"decisions worth keeping"| CHRON
     ORCH -.->|"researchable questions"| ORAC
     ORAC -.->|"cited briefs"| ARCH
+    ORCH -.->|"data & infra tasks"| DEEP
+    ORCH -.->|"hygiene passes"| STEW
+    ORCH -.->|"creative tasks"| MUSE
+    ORCH -.->|"play-through"| REVL
+    GATE2 -.->|"decisions worth keeping"| CHRON
 
-    subgraph CODICES["The codices — your answers, never touched by upgrades"]
-        LAWS[("laws.md<br/>constitution + noise list")]:::codex
-        CANON[("canonical.md<br/>one blessed way per need")]:::codex
-        GIFTS[("gifts.md<br/>tools granted & untouched")]:::codex
-        HERALDRY[("heraldry.md<br/>commit & PR standards")]:::codex
-        POETICS[("poetics.md<br/>creative codex + gate rulings")]:::codex
-        CONFIG[("config.json<br/>roster, review surface, limits")]:::codex
-        CALIB[("calibrations/&lt;repo&gt;.md<br/>per-repo profile, cached")]:::codex
+    subgraph KEY["The files themselves"]
+        direction LR
+        subgraph CODICES["Codices — your answers, never touched by upgrades"]
+            LAWS[("laws.md<br/>constitution + noise list")]:::codex
+            CANON[("canonical.md<br/>one blessed way per need")]:::codex
+            GIFTS[("gifts.md<br/>tools granted & untouched")]:::codex
+            HERALDRY[("heraldry.md<br/>signed summary, attention, standards")]:::codex
+            POETICS[("poetics.md<br/>creative codex + gate rulings")]:::codex
+            CONFIG[("config.json<br/>roster, review surface, limits")]:::codex
+        end
+        subgraph ENGINE["Engine playbooks — references/, replaced by upgrades"]
+            PLAN_MD["plan.md<br/>plan stage + Oracle dispatch"]:::engine
+            BUILD_MD["build.md<br/>build loop + Healer dispatch"]:::engine
+            REVIEW_MD["review.md<br/>tribunal, victory, herald, merge gate"]:::engine
+            CALIB_MD["calibrate.md<br/>first-run survey + patches"]:::engine
+        end
+        subgraph CACHE["Cached — rebuilt on demand"]
+            CALIB[("calibrations/&lt;repo&gt;.md<br/>the repo profile")]:::cache
+        end
     end
 
-    CONFIG -.-> ORCH
-    LAWS -.-> LAW
-    LAWS -.-> ARCH
-    CANON -.-> BUILD
-    CANON -.-> REV
-    GIFTS -.-> ORCH
-    CALIB -.-> BUILD
-    CALIB -.-> TEST
-    HERALDRY -.-> HER
-    POETICS -.-> MUSE
+    BENCH ~~~ KEY
 
-    subgraph ENGINE["Engine playbooks — references/, replaced by upgrades"]
-        PLAN_MD["plan.md"]:::engine
-        BUILD_MD["build.md"]:::engine
-        REVIEW_MD["review.md"]:::engine
-        CALIB_MD["calibrate.md"]:::engine
-    end
+    style LINE fill:#f0f0f7,stroke:#9a93c4,color:#333
+    style BENCH fill:#f0f0f7,stroke:#9a93c4,stroke-dasharray:5 3,color:#333
+    style KEY fill:#fafafa,stroke:#bbb,color:#333
+    style CODICES fill:#eaf4ef,stroke:#1f6f54,color:#333
+    style ENGINE fill:#ededed,stroke:#888,color:#333
+    style CACHE fill:#e8f3f5,stroke:#12707e,color:#333
 
-    PLAN_MD -.-> ARCH
-    BUILD_MD -.-> BUILD
-    BUILD_MD -.-> TEST
-    REVIEW_MD -.-> REV
-    REVIEW_MD -.-> LAW
-    REVIEW_MD -.-> VICT
-    REVIEW_MD -.-> HER
-    CALIB_MD -.-> ORCH
+    class ORCH,ARCH,BUILD,TEST,REV,LAW,HER god
+    class VICT,HEAL,ORAC,DEEP,STEW,CHRON,MUSE,REVL reserve
 ```
 
 Reading the diagram: solid arrows are the assembly line; dashed arrows are
-either reserve-bench dispatches (which exist only when that god is rostered)
-or a file riding into a god's brief. The Victor is drawn on the line because
-of a deliberate coupling: **the Herald may not draft a PR until the Victor
-has declared VICTORY** on the assembled whole against the original request
-(or the human has waived it). Without a Victor rostered, the Orchestrator
-runs its own labeled checklist at that spot instead — the gate remains, only
-the god changes.
+reserve-bench dispatches, which exist only when that god is rostered. The
+small boxes inside each god are the files it works from — gray for the
+engine playbook it loads, green for the codices that ride into its brief,
+teal for the cached repo profile built on first use in a repository.
+A dashed purple border marks a bench-dwelling god. The Victor is drawn on
+the line because of a deliberate coupling: **the Herald may not draft a PR
+until the Victor has declared VICTORY** on the assembled whole against the
+original request (or the human has waived it). Without a Victor rostered,
+the Orchestrator runs its own labeled checklist at that spot instead — the
+gate remains, only the god changes.
 
 Every god also has a standing remit file of its own — its agent definition in
 `~/.claude/agents/<temple>-<god>.md`, with its mandate, its musts and
